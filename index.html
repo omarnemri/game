@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight Simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <form id="startScreen" class="panel" hidden>
+    <h1>Flight Simulator</h1>
+    <label for="tokenInput">Cesium ion access token</label>
+    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" required>
+    <p class="hint">Create one at <a href="https://ion.cesium.com/tokens" target="_blank" rel="noopener">ion.cesium.com/tokens</a>.</p>
+    <label class="row"><input id="rememberToken" type="checkbox" checked> Remember on this browser</label>
+    <button type="submit">Load world</button>
+    <p id="startError" class="error" role="alert"></p>
+  </form>
+
+  <pre id="telemetry" class="overlay" hidden></pre>
+  <div id="help" class="overlay" hidden>
+    <b>↑ / ↓</b> pitch (↓ = nose up) · <b>← / →</b> roll · <b>A / D</b> rudder<br>
+    <b>W / S</b> throttle · <b>Space</b> pause · <b>R</b> restart · <b>H</b> hide help<br>
+    <b>F / V</b> flaps · <b>G</b> gear · <b>B</b> brakes · <b>X</b> spoiler · <b>P</b> autopilot<br>
+    <b>C</b> camera · <b>N</b> map · <b>M</b> sound<br>
+    <button id="forgetToken" type="button">Forget token</button>
+  </div>
+  <div id="message" class="overlay" role="status" hidden></div>
+
+  <div id="toast" class="overlay" role="status" hidden></div>
+  <div id="map"></div>
+  <div id="bar" class="overlay" hidden>
+    <div id="status"></div>
+    Mission l <input id="dest" list="airports" placeholder="ekteb isem el matar"><datalist id="airports"></datalist>
+    AP: cap <input id="apHdg" type="number"> alt m <input id="apAlt" type="number"> sor3a m/s <input id="apSpd" type="number">
+    <label><input id="apNav" type="checkbox" checked> itba3 el mission</label>
+    wa9t <input id="hour" type="range" min="0" max="23.5" step="0.5" value="11">
+    warp <input id="warp" type="number" min="1" max="16" value="1">
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
